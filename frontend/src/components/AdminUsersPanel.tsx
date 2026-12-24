@@ -189,8 +189,8 @@ export function AdminUsersPanel({ currentUser }: AdminUsersPanelProps) {
         )}
       </section>
 
-      <section className="card-surface hidden md:block overflow-hidden">
-        <div className="overflow-x-auto">
+      <section className="card-surface hidden md:block">
+        <div className="overflow-x-auto overflow-hidden rounded-[18px]">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-black/8 bg-[#F3F4EE] text-xs uppercase tracking-wider text-[#526058]">
               <tr>

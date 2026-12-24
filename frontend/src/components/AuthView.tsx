@@ -8,15 +8,19 @@ import {
   Lock,
   Shield,
   ShieldCheck,
+  Snowflake,
   Sparkles,
   UserPlus,
   X,
 } from "lucide-react";
 import { api, ApiClientError } from "../api/client";
 import type { DemoRoleDescriptor, RoleCode, UserProfile } from "../types/api";
+import { FestiveGarland, FestiveOrnament } from "./FestiveOverlay";
 
 interface AuthViewProps {
   demoRoles: DemoRoleDescriptor[];
+  festiveMode: boolean;
+  onToggleFestive: () => void;
   onAuthenticated: (user: UserProfile) => void;
 }
 
@@ -46,7 +50,12 @@ const PILL_FEATURES = [
   "Пример: Банк и Крипто",
 ];
 
-export function AuthView({ demoRoles, onAuthenticated }: AuthViewProps) {
+export function AuthView({
+  demoRoles,
+  festiveMode,
+  onToggleFestive,
+  onAuthenticated,
+}: AuthViewProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -172,12 +181,18 @@ export function AuthView({ demoRoles, onAuthenticated }: AuthViewProps) {
 
   return (
     <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-hidden">
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10 space-y-10">
+      <FestiveGarland active={festiveMode} />
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:py-8 space-y-10">
         <header className="flex flex-wrap items-center justify-between gap-4 animate-reveal-up">
-          <div className="flex items-center gap-2.5">
+          <div className="relative flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#115E35] text-[#A3E635] shadow-sm">
               <Shield className="h-5 w-5" aria-hidden="true" />
             </div>
+            <FestiveOrnament
+              variant="wreath"
+              alt="Новогодний венок"
+              className="animate-wreath-swing -ml-5 -mt-5 h-7 w-7 z-20"
+            />
             <div>
               <span className="text-lg font-extrabold tracking-tight text-[#0E1713]">AuthGate</span>
               <span className="ml-2 rounded-full border border-[#115E35]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#115E35]">
@@ -187,6 +202,20 @@ export function AuthView({ demoRoles, onAuthenticated }: AuthViewProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-testid="festive-toggle"
+              onClick={onToggleFestive}
+              aria-pressed={festiveMode}
+              className={`btn-touch inline-flex items-center gap-1.5 border px-3 text-xs font-semibold transition ${
+                festiveMode
+                  ? "border-[#115E35]/30 bg-[#E9F7D4] text-[#115E35]"
+                  : "border-black/15 bg-white text-[#526058]"
+              }`}
+            >
+              <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{festiveMode ? "Снег: вкл" : "Снег: выкл"}</span>
+            </button>
             <span className="rounded-full bg-[#115E35] px-3.5 py-1.5 text-xs font-semibold text-white">
               МДК.02.01 · Тема 2
             </span>
@@ -221,6 +250,11 @@ export function AuthView({ demoRoles, onAuthenticated }: AuthViewProps) {
             </div>
 
             <section className="card-surface p-6 sm:p-7 space-y-5">
+              <FestiveOrnament
+                variant="mittens"
+                alt="Новогодние варежки и леденцы"
+                className="absolute right-3 -top-7 h-14 w-14 sm:h-16 sm:w-16 z-20"
+              />
               {mode !== "mfa" && (
                 <div className="grid grid-cols-2 gap-1.5 rounded-full border border-black/8 bg-[#F3F4EE] p-1">
                   <button
@@ -597,11 +631,21 @@ export function AuthView({ demoRoles, onAuthenticated }: AuthViewProps) {
                   Step-Up · 2FA TOTP · BOLA
                 </span>
               </div>
+              <FestiveOrnament
+                variant="wreath"
+                alt="Новогодний венок с леденцами"
+                className="animate-wreath-swing absolute right-2 -top-2 h-24 w-24 z-20"
+              />
             </div>
           </div>
         </div>
 
         <section className="band-lime p-5 sm:p-8 animate-reveal-up stagger-3">
+          <FestiveOrnament
+            variant="mittens"
+            alt="Новогодние варежки с леденцами"
+            className="hidden sm:block absolute right-5 -top-8 h-18 w-18 z-20"
+          />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="card-obsidian lg:col-span-5 p-6 space-y-4">
               <div className="flex items-center justify-between text-xs text-white/70">

@@ -166,11 +166,12 @@ export function AuthPolicyPanel() {
         ))}
       </section>
 
-      <section className="card-surface hidden md:block overflow-hidden">
-        <div className="border-b border-black/8 bg-[#FAFBF7] px-5 py-3.5">
-          <h3 className="text-sm font-bold text-[#0E1713]">Матрица разграничения прав (RBAC)</h3>
-        </div>
-        <div className="overflow-x-auto">
+      <section className="card-surface hidden md:block">
+        <div className="overflow-hidden rounded-[18px]">
+          <div className="border-b border-black/8 bg-[#FAFBF7] px-5 py-3.5">
+            <h3 className="text-sm font-bold text-[#0E1713]">Матрица разграничения прав (RBAC)</h3>
+          </div>
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-xs" data-testid="rbac-matrix-table">
             <thead className="border-b border-black/8 bg-[#F3F4EE] uppercase tracking-wider text-[#526058]">
               <tr>
@@ -220,6 +221,7 @@ export function AuthPolicyPanel() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </section>
     </div>

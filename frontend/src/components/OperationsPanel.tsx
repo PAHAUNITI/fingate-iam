@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { api, ApiClientError } from "../api/client";
 import type { CurrencyCode, OperationItem, TransferRail, UserProfile } from "../types/api";
+import { FestiveOrnament } from "./FestiveOverlay";
 import { StatusBadge } from "./StatusBadge";
 import { StepUpModal } from "./StepUpModal";
 
@@ -187,6 +188,11 @@ export function OperationsPanel({ user }: OperationsPanelProps) {
       </div>
 
       <section className="card-obsidian p-5 flex flex-wrap items-center justify-between gap-4">
+        <FestiveOrnament
+          variant="mittens"
+          alt="Новогодние варежки и леденцы"
+          className="hidden sm:block absolute right-6 -top-11 h-16 w-16 z-20"
+        />
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#A3E635]">
             <ShieldCheck className="h-4 w-4" />
@@ -408,8 +414,8 @@ export function OperationsPanel({ user }: OperationsPanelProps) {
         )}
       </section>
 
-      <section className="card-surface hidden md:block overflow-hidden">
-        <div className="overflow-x-auto">
+      <section className="card-surface hidden md:block">
+        <div className="overflow-x-auto overflow-hidden rounded-[18px]">
           <table className="w-full text-left text-sm" data-testid="operations-table">
             <thead className="border-b border-black/8 bg-[#F3F4EE] text-xs uppercase tracking-wider text-[#526058]">
               <tr>

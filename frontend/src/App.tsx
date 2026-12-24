@@ -6,10 +6,12 @@ import {
   LogOut,
   Shield,
   ShieldCheck,
+  Snowflake,
 } from "lucide-react";
 import { api } from "./api/client";
 import { AuthPolicyPanel } from "./components/AuthPolicyPanel";
 import { AuthView } from "./components/AuthView";
+import { FestiveGarland, FestiveOrnament, SnowfallCanvas } from "./components/FestiveOverlay";
 import { OperationsPanel } from "./components/OperationsPanel";
 import { QaWorkbenchPanel } from "./components/QaWorkbenchPanel";
 import { SecurityCenterPanel } from "./components/SecurityCenterPanel";
@@ -24,6 +26,14 @@ export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("policy");
   const [demoRoles, setDemoRoles] = useState<DemoRoleDescriptor[]>([]);
   const [switchingRole, setSwitchingRole] = useState(false);
+  const [festiveMode, setFestiveMode] = useState(true);
+
+  useEffect(() => {
+    document.body.classList.toggle("festive-mode", festiveMode);
+    return () => {
+      document.body.classList.remove("festive-mode");
+    };
+  }, [festiveMode]);
 
   const refreshProfile = useCallback(async () => {
     try {
@@ -87,13 +97,18 @@ export function App() {
 
   if (!user) {
     return (
-      <AuthView
-        demoRoles={demoRoles}
-        onAuthenticated={(loggedInUser) => {
-          setUser(loggedInUser);
-          setActiveTab("policy");
-        }}
-      />
+      <>
+        <SnowfallCanvas active={festiveMode} />
+        <AuthView
+          demoRoles={demoRoles}
+          festiveMode={festiveMode}
+          onToggleFestive={() => setFestiveMode((prev) => !prev)}
+          onAuthenticated={(loggedInUser) => {
+            setUser(loggedInUser);
+            setActiveTab("policy");
+          }}
+        />
+      </>
     );
   }
 
@@ -102,13 +117,19 @@ export function App() {
     user.permissions.includes("operations:read_all");
 
   return (
-    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713]">
+    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-hidden">
+      <SnowfallCanvas active={festiveMode} />
       <header className="sticky top-0 z-30 border-b border-black/8 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="relative flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#115E35] text-[#A3E635] shadow-sm">
               <Shield className="h-5 w-5" aria-hidden="true" />
             </div>
+            <FestiveOrnament
+              variant="wreath"
+              alt="Новогодний венок"
+              className="animate-wreath-swing -ml-5 -mt-5 h-7 w-7 z-20"
+            />
             <div>
               <p className="text-sm font-extrabold tracking-tight text-[#0E1713]">
                 AuthGate · Защита и тесты
@@ -121,6 +142,21 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              data-testid="festive-toggle"
+              onClick={() => setFestiveMode((prev) => !prev)}
+              aria-pressed={festiveMode}
+              className={`btn-touch inline-flex items-center gap-1.5 border px-3 text-xs font-semibold transition ${
+                festiveMode
+                  ? "border-[#115E35]/30 bg-[#E9F7D4] text-[#115E35]"
+                  : "border-black/15 bg-white text-[#526058]"
+              }`}
+              title="Включить или выключить новогоднее оформление"
+            >
+              <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{festiveMode ? "Снег: вкл" : "Снег: выкл"}</span>
+            </button>
             {demoRoles.length > 0 && (
               <label className="inline-flex items-center gap-2 rounded-full border border-[#115E35]/20 bg-[#F3F4EE] px-3 py-1.5 text-xs font-medium text-[#0E1713]">
                 <span className="hidden sm:inline text-[#526058]">Демо-роль:</span>
@@ -154,14 +190,14 @@ export function App() {
         </div>
 
         <nav
-          className="mx-auto flex max-w-6xl flex-wrap gap-1.5 px-4 pb-2.5 sm:px-6"
+          className="mx-auto flex max-w-6xl flex-wrap gap-1.5 px-4 pt-1.5 pb-2.5 sm:px-6"
           aria-label="Разделы защиты"
         >
           <button
             type="button"
             data-testid="nav-policy"
             onClick={() => setActiveTab("policy")}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "policy"
                 ? "bg-[#0E1713] text-white shadow-sm"
                 : "text-[#526058] hover:bg-stone-100 hover:text-[#0E1713]"
@@ -175,7 +211,7 @@ export function App() {
             type="button"
             data-testid="nav-qa"
             onClick={() => setActiveTab("qa")}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "qa"
                 ? "bg-[#A3E635] text-[#0E1713] shadow-sm"
                 : "text-[#526058] hover:bg-stone-100 hover:text-[#0E1713]"
@@ -189,7 +225,7 @@ export function App() {
             type="button"
             data-testid="nav-security"
             onClick={() => setActiveTab("security")}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "security"
                 ? "bg-[#0E1713] text-white shadow-sm"
                 : "text-[#526058] hover:bg-stone-100 hover:text-[#0E1713]"
@@ -204,7 +240,7 @@ export function App() {
               type="button"
               data-testid="nav-operations"
               onClick={() => setActiveTab("operations")}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
                 activeTab === "operations"
                   ? "bg-[#115E35] text-white shadow-sm"
                   : "text-[#526058] hover:bg-stone-100 hover:text-[#0E1713]"
@@ -215,6 +251,7 @@ export function App() {
             </button>
           )}
         </nav>
+        <FestiveGarland active={festiveMode} />
       </header>
 
       <main className="mx-auto max-w-6xl p-4 sm:p-6">

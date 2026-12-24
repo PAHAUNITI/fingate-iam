@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { api, ApiClientError } from "../api/client";
+import { FestiveOrnament } from "./FestiveOverlay";
 import type {
   CurrencyCode,
   EvaluatePolicyResult,
@@ -143,6 +144,11 @@ export function QaWorkbenchPanel() {
       )}
 
       <section className="band-lime p-5 sm:p-6">
+        <FestiveOrnament
+          variant="wreath"
+          alt="Новогодний венок"
+          className="hidden sm:block animate-wreath-swing absolute right-4 -top-7 h-16 w-16 z-20"
+        />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
           <div className="card-obsidian lg:col-span-5 p-5 space-y-4">
             <div className="flex items-center justify-between text-xs text-white/70">
@@ -486,8 +492,8 @@ export function QaWorkbenchPanel() {
       )}
 
       {subTab === "cases" && (
-        <section className="card-surface overflow-hidden" data-testid="qa-cases-table">
-          <div className="overflow-x-auto">
+        <section className="card-surface" data-testid="qa-cases-table">
+          <div className="overflow-x-auto overflow-hidden rounded-[18px]">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-black/8 bg-[#F3F4EE] uppercase tracking-wider text-[#526058]">
                 <tr>
@@ -543,8 +549,9 @@ export function QaWorkbenchPanel() {
             ))}
           </div>
 
-          <div className="card-surface overflow-hidden">
-            <div className="border-b border-black/8 bg-[#FAFBF7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="card-surface">
+            <div className="overflow-hidden rounded-[18px]">
+              <div className="border-b border-black/8 bg-[#FAFBF7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 className="font-bold text-sm text-[#0E1713]">{activeDataset.title}</h4>
                 <p className="text-xs text-[#526058]">Техника: {activeDataset.technique}</p>
@@ -580,6 +587,7 @@ export function QaWorkbenchPanel() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         </section>
