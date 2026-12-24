@@ -1,0 +1,38 @@
+# Python / FastAPI / PyTest / React artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+reports/
+allure-results/
+allure-report/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# PostgreSQL local data & binaries
+tools/
+pgdata/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/auth/policy'
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Auth policy summary returns RBAC matrix and security thresholds', () => {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.rbac_matrix).to.be.an('array').with.lengthOf(4);
+        pm.expect(body.cookie_httponly).to.eql(true);
+      });

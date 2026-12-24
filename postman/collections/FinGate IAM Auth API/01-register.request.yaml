@@ -1,0 +1,26 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{test_email}}",
+      "full_name": "Иванов Алексей",
+      "password": "{{test_password}}",
+      "pdn_consent": true,
+      "marketing_consent": false
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Created user has Client role only', () => {
+        pm.response.to.have.status(201);
+        const data = pm.response.json();
+        pm.expect(data.role).to.eql('Client');
+      });

@@ -1,0 +1,21 @@
+name: Local Dev
+values:
+  - key: base_url
+    value: 'http://127.0.0.1:8000'
+    enabled: true
+    type: default
+    description: Local FinGate IAM server URL
+  - key: csrf_token
+    value: ''
+    enabled: true
+    type: default
+    description: Captured fg_csrf cookie value for X-CSRF-Token header
+  - key: test_email
+    value: 'client.demo@fingate.ru'
+    enabled: true
+    type: default
+  - key: test_password
+    value: ''
+    enabled: false
+    type: secret
+    description: Provide locally at runtime; never commit real passwords

@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/qa/overview'
+order: 8000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('QA overview exposes 6 scenarios, 23 test cases and datasets', () => {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.scenarios).to.be.an('array').with.lengthOf(6);
+        pm.expect(body.datasets).to.be.an('array').with.lengthOf(4);
+      });

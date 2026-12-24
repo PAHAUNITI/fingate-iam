@@ -1,0 +1,16 @@
+$kind: collection
+name: FinGate IAM Auth API
+description: |-
+  API контракт модуля авторизации, RBAC-операций, сессий и аудита для FinGate IAM.
+  Все токены передаются через HttpOnly SameSite=Strict cookies; мутирующие запросы требуют X-CSRF-Token.
+variables:
+  - key: base_url
+    value: 'http://127.0.0.1:8000'
+scripts:
+  - type: http:afterResponse
+    language: text/javascript
+    code: |-
+      const csrfCookie = pm.cookies.get('fg_csrf');
+      if (csrfCookie) {
+        pm.environment.set('csrf_token', csrfCookie);
+      }

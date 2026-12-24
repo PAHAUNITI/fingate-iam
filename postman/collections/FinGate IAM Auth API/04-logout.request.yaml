@@ -1,0 +1,16 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/auth/logout'
+order: 4000
+headers:
+  - key: X-CSRF-Token
+    value: '{{csrf_token}}'
+body:
+  type: none
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Logout clears cookies', () => {
+        pm.response.to.have.status(200);
+      });

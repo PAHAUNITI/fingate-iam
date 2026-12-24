@@ -1,0 +1,27 @@
+{
+  "role_permission_cases": [
+    {"role": "Client", "permission": "operations:create", "expected": true},
+    {"role": "Client", "permission": "operations:read_own", "expected": true},
+    {"role": "Client", "permission": "audit:read", "expected": false},
+    {"role": "Client", "permission": "roles:assign", "expected": false},
+    {"role": "Operator", "permission": "operations:read_all", "expected": true},
+    {"role": "Operator", "permission": "operations:review_standard", "expected": true},
+    {"role": "Operator", "permission": "operations:review_flagged", "expected": false},
+    {"role": "Operator", "permission": "audit:read", "expected": false},
+    {"role": "Compliance", "permission": "operations:review_flagged", "expected": true},
+    {"role": "Compliance", "permission": "audit:read", "expected": true},
+    {"role": "Compliance", "permission": "roles:assign", "expected": false},
+    {"role": "Compliance", "permission": "users:manage", "expected": false},
+    {"role": "Admin", "permission": "users:read", "expected": true},
+    {"role": "Admin", "permission": "users:manage", "expected": true},
+    {"role": "Admin", "permission": "roles:assign", "expected": true},
+    {"role": "Admin", "permission": "sessions:revoke_any", "expected": true},
+    {"role": "Admin", "permission": "operations:create", "expected": false},
+    {"role": "Admin", "permission": "operations:review_flagged", "expected": false}
+  ],
+  "account_status_cases": [
+    {"status": "ACTIVE", "expected_active": true},
+    {"status": "LOCKED", "expected_active": false},
+    {"status": "DISABLED", "expected_active": false}
+  ]
+}

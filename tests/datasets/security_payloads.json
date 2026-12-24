@@ -1,0 +1,15 @@
+{
+  "injection_names": [
+    "<script>alert(1)</script> ' OR 1=1 --",
+    "{{7*7}}; DROP TABLE users; --"
+  ],
+  "mass_assignment_payloads": [
+    {"role": "Admin"},
+    {"status": "DISABLED"},
+    {"is_admin": true}
+  ],
+  "invalid_jwt_samples": [
+    "not.a.jwt",
+    "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjMifQ."
+  ]
+}

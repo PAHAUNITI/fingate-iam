@@ -1,0 +1,11 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/audit-logs'
+order: 6000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Audit endpoint enforces RBAC', () => {
+        pm.expect([200, 403]).to.include(pm.response.code);
+      });

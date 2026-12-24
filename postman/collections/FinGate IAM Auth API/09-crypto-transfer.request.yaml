@@ -1,0 +1,29 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/operations'
+order: 9000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: X-CSRF-Token
+    value: '{{csrf_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "transfer_rail": "CRYPTO",
+      "recipient_account": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+      "amount": "0.0099",
+      "currency": "BTC",
+      "description": "Crypto rail test below Step-Up threshold"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Crypto rail transfer below 0.01 BTC starts in PENDING state', () => {
+        pm.response.to.have.status(201);
+        const op = pm.response.json();
+        pm.expect(op.transfer_rail).to.eql('CRYPTO');
+        pm.expect(op.status).to.eql('PENDING');
+      });

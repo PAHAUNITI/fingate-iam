@@ -1,0 +1,17 @@
+{
+  "threshold": "50000.00",
+  "cases": [
+    {"id": "SU-BVA-01", "amount": "0.01", "expected_step_up": false, "expected_status": "PENDING"},
+    {"id": "SU-BVA-02", "amount": "49999.99", "expected_step_up": false, "expected_status": "PENDING"},
+    {"id": "SU-BVA-03", "amount": "50000.00", "expected_step_up": true, "expected_status": "REVIEW"},
+    {"id": "SU-BVA-04", "amount": "50000.01", "expected_step_up": true, "expected_status": "REVIEW"}
+  ],
+  "crypto_cases": [
+    {"id": "SU-CRYPTO-01", "currency": "USDT", "amount": "499.99", "expected_step_up": false, "expected_status": "PENDING"},
+    {"id": "SU-CRYPTO-02", "currency": "USDT", "amount": "500.00", "expected_step_up": true, "expected_status": "REVIEW"},
+    {"id": "SU-CRYPTO-03", "currency": "BTC", "amount": "0.0099", "expected_step_up": false, "expected_status": "PENDING"},
+    {"id": "SU-CRYPTO-04", "currency": "BTC", "amount": "0.0100", "expected_step_up": true, "expected_status": "REVIEW"},
+    {"id": "SU-CRYPTO-05", "currency": "ETH", "amount": "0.2499", "expected_step_up": false, "expected_status": "PENDING"},
+    {"id": "SU-CRYPTO-06", "currency": "ETH", "amount": "0.2500", "expected_step_up": true, "expected_status": "REVIEW"}
+  ]
+}

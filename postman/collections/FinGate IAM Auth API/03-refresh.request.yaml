@@ -1,0 +1,17 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/auth/refresh'
+order: 3000
+headers:
+  - key: X-CSRF-Token
+    value: '{{csrf_token}}'
+body:
+  type: none
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Refresh rotation returns 200 and no-store header', () => {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store');
+      });

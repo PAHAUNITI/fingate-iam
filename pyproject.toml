@@ -1,0 +1,61 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+pythonpath = [".", "backend"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--alluredir=reports/allure-results",
+]
+markers = [
+    "unit: Pure domain and policy unit tests (no I/O)",
+    "integration: API + PostgreSQL integration tests",
+    "security: OWASP / AppSec negative and abuse tests",
+    "e2e: End-to-end browser UI tests with Selenium (Edge)",
+]
+
+[tool.coverage.run]
+source = ["backend/app"]
+branch = true
+concurrency = ["greenlet", "thread"]
+omit = [
+    "backend/app/__init__.py",
+    "backend/app/main.py",
+    "backend/alembic/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC"]
+ignore = ["S101"] # assert allowed in tests; backend uses explicit checks
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "B017"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "app.modules.rbac.dependencies.require_permission",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = [".", "backend"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["backend/app", "tests"]
+exclude = [".venv", "frontend"]
