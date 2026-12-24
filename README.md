@@ -57,7 +57,7 @@ cd frontend ; npm.cmd run typecheck ; npm.cmd run lint ; npm.cmd run build ; cd 
 
 # Полный прогон PyTest (Unit + Integration + Security + Selenium Edge E2E) с JUnit XML, Coverage и Allure
 .\.venv\Scripts\pytest.exe -v --junitxml=reports/junit.xml --clean-alluredir --alluredir=reports/allure-results --cov=backend/app --cov-branch --cov-report=term-missing --cov-report=html:reports/coverage-html
-.\tools\allure\allure-2.46.2\bin\allure.bat generate reports/allure-results --clean -o reports/allure-report
+.\tools\allure\bin\allure.bat generate reports/allure-results --clean -o reports/allure-report
 ```
 
 Текущие показатели после финальной сборки: **82 / 82 автотестов пройдены (`56` Unit, `21` Integration/Security, `5` Selenium Edge E2E)**, ветвевое покрытие кода: **94.19%**.
