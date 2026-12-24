@@ -180,7 +180,7 @@ export function AuthView({
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-clip">
       <FestiveGarland active={festiveMode} />
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:py-8 space-y-10">
         <header className="flex flex-wrap items-center justify-between gap-4 animate-reveal-up">

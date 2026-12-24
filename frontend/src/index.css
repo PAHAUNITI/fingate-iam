@@ -138,38 +138,79 @@ body:not(.festive-mode) .festive-only {
   display: none !important;
 }
 
-/* Snow drift cap matching fluffy winter drift along top edge of cards & tabs */
-.festive-mode .card-surface,
-.festive-mode .card-obsidian,
-.festive-mode .band-lime,
+/* Snow drift cap on major non-floating cards only, with tapered masked edges (keeps .absolute untouched) */
+.festive-mode .card-surface:not(.absolute),
+.festive-mode .card-obsidian:not(.absolute),
+.festive-mode .band-lime:not(.absolute) {
+  position: relative;
+}
+
+.festive-mode .card-surface:not(.absolute)::before,
+.festive-mode .card-obsidian:not(.absolute)::before,
+.festive-mode .band-lime:not(.absolute)::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 15;
+  background-repeat: repeat-x;
+  background-size: 96px 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='10' viewBox='0 0 96 10'%3E%3Cpath d='M0 6.5 C 12 2, 20 1.2, 32 4.8 C 44 8, 52 1.4, 64 4.2 C 76 6.8, 84 2, 96 6.5 L 96 9.5 L 0 9.5 Z' fill='%23F6FAFF' stroke='%23C7DCEB' stroke-width='0.75'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  filter: drop-shadow(0 2px 3px rgba(14, 34, 56, 0.12));
+}
+
+/* Frosted ice-rimmed pills & translucent icicles attached cleanly to bottom border of nav buttons */
 .festive-mode .nav-tab-festive {
   position: relative;
 }
 
-.festive-mode .card-surface::before,
-.festive-mode .card-obsidian::before,
-.festive-mode .band-lime::before,
-.festive-mode .nav-tab-festive::before {
+.festive-mode .nav-tab-festive[data-active="false"] {
+  background: linear-gradient(180deg, rgba(242, 249, 255, 0.88) 0%, rgba(224, 240, 252, 0.72) 100%);
+  border: 1px solid rgba(125, 194, 242, 0.58);
+  color: #1e332a;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 4px rgba(186, 230, 253, 0.45),
+    0 2px 8px -4px rgba(14, 116, 144, 0.16);
+}
+
+.festive-mode .nav-tab-festive[data-active="false"]:hover {
+  background: linear-gradient(180deg, rgba(248, 252, 255, 0.96) 0%, rgba(214, 236, 252, 0.85) 100%);
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+.festive-mode .nav-tab-festive[data-active="true"] {
+  border: 1px solid rgba(186, 230, 253, 0.75);
+  box-shadow:
+    inset 0 2.5px 4px rgba(224, 242, 254, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 14px -5px rgba(14, 116, 144, 0.25);
+}
+
+.festive-mode .nav-tab-festive::after {
   content: "";
   position: absolute;
-  top: -5px;
-  left: 12px;
-  right: 12px;
-  height: 11px;
+  bottom: -6px;
+  left: 16px;
+  right: 16px;
+  height: 7px;
   pointer-events: none;
   z-index: 15;
   background-repeat: repeat-x;
-  background-size: 96px 11px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='11' viewBox='0 0 96 11'%3E%3Cpath d='M0 7 C 10 2, 18 1, 28 5 C 38 9, 44 1, 56 4 C 68 7, 74 1, 86 4 C 91 5.5, 94 6.5, 96 7 L 96 10 L 0 10 Z' fill='%23F6FAFF' stroke='%23C7DCEB' stroke-width='0.9'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 2px 3px rgba(14, 34, 56, 0.14));
+  background-size: 56px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='7' viewBox='0 0 56 7'%3E%3Cpath d='M0 0 L 56 0 L 54 0.8 C 51 2, 50 5.4, 48.5 5.4 C 47 5.4, 46 1.8, 43 0.8 L 37 1.1 C 34.5 2.4, 33.5 6.8, 32 6.8 C 30.5 6.8, 29.5 2.2, 26.5 0.9 L 21 0.8 C 19 2, 18.2 4.6, 17 4.6 C 15.8 4.6, 15 1.8, 12.5 0.7 L 8.5 1 C 6.8 2.4, 6 5.9, 4.8 5.9 C 3.6 5.9, 2.8 2, 0.8 0.7 Z' fill='%23E8F6FF' fill-opacity='0.94' stroke='%238ED2F7' stroke-width='0.65'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  filter: drop-shadow(0 1px 1.5px rgba(56, 189, 248, 0.25));
 }
 
-.festive-mode .nav-tab-festive::before {
-  top: -4px;
-  left: 10px;
-  right: 10px;
-  height: 8px;
-  background-size: 72px 8px;
+.festive-mode .nav-tab-festive[data-active="false"]::after {
+  opacity: 0.78;
 }
 
 @media (prefers-reduced-motion: reduce) {

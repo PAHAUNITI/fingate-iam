@@ -117,7 +117,7 @@ export function App() {
     user.permissions.includes("operations:read_all");
 
   return (
-    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F3F4EE] text-[#0E1713] overflow-x-clip">
       <SnowfallCanvas active={festiveMode} />
       <header className="sticky top-0 z-30 border-b border-black/8 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -190,12 +190,15 @@ export function App() {
         </div>
 
         <nav
-          className="mx-auto flex max-w-6xl flex-wrap gap-1.5 px-4 pt-1.5 pb-2.5 sm:px-6"
+          className={`mx-auto flex max-w-6xl flex-wrap px-4 pt-1.5 sm:px-6 ${
+            festiveMode ? "gap-x-2 gap-y-2.5 pb-3.5" : "gap-1.5 pb-2.5"
+          }`}
           aria-label="Разделы защиты"
         >
           <button
             type="button"
             data-testid="nav-policy"
+            data-active={activeTab === "policy"}
             onClick={() => setActiveTab("policy")}
             className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "policy"
@@ -210,6 +213,7 @@ export function App() {
           <button
             type="button"
             data-testid="nav-qa"
+            data-active={activeTab === "qa"}
             onClick={() => setActiveTab("qa")}
             className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "qa"
@@ -224,6 +228,7 @@ export function App() {
           <button
             type="button"
             data-testid="nav-security"
+            data-active={activeTab === "security"}
             onClick={() => setActiveTab("security")}
             className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
               activeTab === "security"
@@ -239,6 +244,7 @@ export function App() {
             <button
               type="button"
               data-testid="nav-operations"
+              data-active={activeTab === "operations"}
               onClick={() => setActiveTab("operations")}
               className={`nav-tab-festive inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
                 activeTab === "operations"
@@ -251,10 +257,10 @@ export function App() {
             </button>
           )}
         </nav>
-        <FestiveGarland active={festiveMode} />
+        <FestiveGarland active={festiveMode} placement="header-edge" />
       </header>
 
-      <main className="mx-auto max-w-6xl p-4 sm:p-6">
+      <main className={`mx-auto max-w-6xl px-4 pb-6 sm:px-6 ${festiveMode ? "pt-7 sm:pt-8" : "pt-4 sm:pt-6"}`}>
         {activeTab === "policy" && <AuthPolicyPanel />}
         {activeTab === "qa" && <QaWorkbenchPanel />}
         {activeTab === "security" && (
