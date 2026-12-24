@@ -125,7 +125,7 @@ export function FestiveGarland({
   placement?: "top" | "header-edge";
 }) {
   if (!active) return null;
-  const bulbs = Array.from({ length: 24 }, (_, idx) => BULB_PALETTE[idx % BULB_PALETTE.length]);
+  const bulbs = Array.from({ length: 32 }, (_, idx) => BULB_PALETTE[idx % BULB_PALETTE.length]);
   const positionClass =
     placement === "header-edge"
       ? "pointer-events-none absolute inset-x-0 top-full -mt-[2px] w-full overflow-visible h-5 select-none z-20"
@@ -133,7 +133,7 @@ export function FestiveGarland({
   return (
     <div aria-hidden="true" data-testid="festive-garland" className={positionClass}>
       <div className="absolute inset-x-0 top-0 border-t-[2px] border-[#115E35]/55" />
-      <div className="mx-auto flex max-w-6xl items-start justify-between px-3 sm:px-6 overflow-visible">
+      <div className="flex w-full items-start justify-between px-4 sm:px-8 overflow-visible">
         {bulbs.map((bulb, idx) => (
           <div
             key={idx}
